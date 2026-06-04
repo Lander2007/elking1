@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0A0F2C;
+  --color-brand-accent: #3B6FE8;
+  --color-brand-gold: #C9A84C;
+  --color-brand-surface-light: #F8F9FF;
+  --color-brand-surface-dark: #0D0D14;
+  --font-family-display: 'Plus Jakarta Sans', sans-serif;
+  --font-family-arabic: 'IBM Plex Sans Arabic', sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --shadow-card: 0 2px 16px rgba(10,15,44,0.08);
+  --shadow-card-hover: 0 8px 32px rgba(59,111,232,0.15);
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    background-color: var(--color-brand-surface-light);
+    color: var(--color-brand-primary);
+    font-family: var(--font-family-display);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: var(--color-brand-surface-dark);
+    color: #f1f5f9;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-family-arabic);
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brand-accent);
+    border-radius: 9999px;
+    opacity: 0.5;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-gold);
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 13, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Credit Card Flip styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
